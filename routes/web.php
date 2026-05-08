@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+//Rutas normales
+
 Route::get('/', function () {
     return redirect()->route("alertas.index");
 });
@@ -23,6 +25,3 @@ Route::group(["middleware" => "auth"], function () {
 
 Route::get("login/google/redirect", "App\Http\Controllers\GoogleLoginController@redirect")->name("login.google.redirect");
 Route::get("login/google/callback", "App\Http\Controllers\GoogleLoginController@callback")->name("login.google.callback");
-
-
-
